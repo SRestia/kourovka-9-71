@@ -1,0 +1,62 @@
+== date: 2026-12-04T14:22:20Z (UTC), host: WSL oma-claude
+== lean: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+== mathlib rev:
+== sha256 of sources:
+e42a851dc236ad660df7a54c5172b22d783cab3ac324d77b47e49cae0b9664a3  proof/Fomin971.lean
+80e15814bf3c9992e845beb3996d6c095621eddd83d2899e4d0aba80ae73f834  proof/Fomin971/Abstract.lean
+ed33409568f688943cbd738be21265c16342f296ea1dec93582f42f21f3c8b3a  proof/Fomin971/Defs.lean
+2924e9268c57bad9c8f4db44021a05ba58680cb5c56b1f384e8199b3cd351c8e  proof/Fomin971/Final.lean
+6756a14a671b74a379a854796619b13dfe27294a99b698b5caeb784ab348210c  proof/Fomin971/LocSolv.lean
+55e49a5d3b554d2ac432cb78c1e3aef862c39825a711763016d58f71a7b70b2e  proof/Fomin971/Model.lean
+e4301c2d5937aab6780130087976123a0323d5a0ed1f4b005e9f72b544d67465  proof/Fomin971/Tower.lean
+0a444738514ce945d0643e5987b87a3a10627d20abea65d93a9a1192f8c11709  proof/Fomin971/Triangular.lean
+== grep sorry/axiom/native_decide in sources:
+(none)
+== lake build (warningAsError = true):
+Build completed successfully (8714 jobs).
+== audit:
+'Fomin971.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.answer_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_twoTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_stabilizer_locallySolvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_no_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_no_rep_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+answer : ¬OriginalQuestion
+answer_matrix : ¬OriginalQuestionMatrix
+def Fomin971.OriginalQuestion.{u, v} : Prop :=
+∀ (X : Type) (Γ : Subgroup (Equiv.Perm X)),
+  Infinite ↥Γ →
+    IsTwoTransitive Γ →
+      (∀ (x : X), LocallySolvable ↥(MulAction.stabilizer (↥Γ) x)) →
+        ∃ F x V x_1 x_2,
+          ∃ (_ : FiniteDimensional F V),
+            ∃ ρ,
+              (Nontrivial V ∧ ∀ (W : Submodule F V), (∀ (g : ↥Γ), ∀ w ∈ W, (ρ g) w ∈ W) → W = ⊥ ∨ W = ⊤) ∧ ∃ g, ρ g ≠ 1
+def Fomin971.OriginalQuestionMatrix.{u} : Prop :=
+∀ (X : Type) (Γ : Subgroup (Equiv.Perm X)),
+  Infinite ↥Γ →
+    IsTwoTransitive Γ →
+      (∀ (x : X), LocallySolvable ↥(MulAction.stabilizer (↥Γ) x)) →
+        ∃ F x n ρ,
+          (0 < n ∧ ∀ (W : Submodule F (Fin n → F)), (∀ (g : ↥Γ), ∀ w ∈ W, (↑(ρ g)).mulVec w ∈ W) → W = ⊥ ∨ W = ⊤) ∧
+            ∃ g, ρ g ≠ 1
+def Fomin971.IsTwoTransitive.{u_1} : {X : Type u_1} → Subgroup (Equiv.Perm X) → Prop :=
+fun {X} Γ => ∀ (a b c d : X), a ≠ b → c ≠ d → ∃ g ∈ Γ, g a = c ∧ g b = d
+def Fomin971.LocallySolvable.{u_1} : (G : Type u_1) → [Group G] → Prop :=
+fun G [Group G] => ∀ (s : Finset G), Group.IsSolvable ↥(Subgroup.closure ↑s)
+def Fomin971.G : Subgroup (Equiv.Perm K) :=
+{ carrier := {π | ∃ h ∈ H, ∃ c, ∀ (x : K), π x = h x + c}, mul_mem' := @G._proof_1, one_mem' := G._proof_2,
+  inv_mem' := @G._proof_3 }
+@[reducible] def Fomin971.K : Type :=
+FractionRing (MvPolynomial ℚ ℚ)
+== negative control (must fail):
+tools/NegativeControl.lean:7:11: error: Type mismatch
+  Fomin971.G_twoTransitive
+has type
+  Fomin971.IsTwoTransitive Fomin971.G
+but is expected to have type
+  False
+negative-control exit code: 1
+
+== mathlib rev (lake-manifest.json): "rev":"0df444a360eaa60ab8c11dca51a86af692955474"

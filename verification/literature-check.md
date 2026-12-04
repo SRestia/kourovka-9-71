@@ -1,0 +1,13 @@
+# Prepublication status check · 4 December 2026
+
+The search concerned A. N. Fomin’s exact Problem 9.71 for infinite doubly transitive permutation groups with locally soluble point stabilizers, including possible counterexamples using affine semilinear groups, triangular automorphisms or groups indexed by a dense order.
+
+The editors’ December main PDF places 9.71 on page 37 in the ninth issue (1984), with Fomin’s name and no solution mark or comment. The file served during the check had Last-Modified 3 December 2026, 09:24:55 GMT and SHA-256 `82a59cf3d66dbd42ed3889cef044abfb1e16bb69843e6ace9a7537f793145258`. The question agrees with arXiv v51. [December editorial update](https://kourovkanotebookorg.wordpress.com/2026/11/30/december-2026-update-for-the-21st-edition/) · [Editors’ PDF, p. 37](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt.pdf#page=37) · [arXiv v51, p. 37](https://arxiv.org/pdf/1401.0300v51#page=37)
+
+Before the release, Claude and Gemini separately searched for an earlier proof, counterexample or public solution claim. The checked sources yielded none. A problem listing or a formal statement without a proof was counted as an index entry. Searches included the editorial solution repository, bibliographic and preprint databases, web searches and public AI mathematics projects. [Editors’ repository](https://kourovkanotebookorg.wordpress.com/repository/) · [Urban problem repository](https://github.com/JUrban/kour1)
+
+Berrick’s Example 1.2 explicitly records the classical implication from perfect local solubility to triviality of all finite-dimensional linear representations. The published construction in this repository realizes a group with these properties as the stabilizer of a faithful doubly transitive action and deals with the translations. [Berrick (1994), Example 1.2](https://doi.org/10.1017/S0004972700009503)
+
+The Zassenhaus bound for soluble linear groups is an established ingredient in the short alternative representation argument. It applies after the doubly transitive group and its perfect locally soluble stabilizer have been constructed. The paper also gives a self-contained representation argument. [Newman, *The soluble length of soluble linear groups* (1972)](https://gdz.sub.uni-goettingen.de/fulltext/PPN266833020_0126/00000065?_format=xml)
+
+This dated check covers the public sources accessible to the reviewers. Coverage included recent Kourovka preprints and English and Russian searches. Russian journals for 1984–1995 were not searched issue by issue. Unindexed manuscripts, private work and incomplete citation indexes also limit any conclusion about priority. The editors’ marking above describes the record before this GitHub release.
