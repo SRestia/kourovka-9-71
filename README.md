@@ -1,5 +1,7 @@
 # A counterexample to Kourovka Notebook Problem 9.71
 
+[Preprint DOI · 10.5281/zenodo.24836661](https://doi.org/10.5281/zenodo.24836661)
+
 **A. N. Fomin’s question has a negative answer.** We construct a countably infinite, doubly transitive permutation group with perfect, locally soluble point stabilizers. Every finite-dimensional representation of this group over every field is trivial. This rules out the nontrivial irreducible representation asked for in the ninth issue of the Kourovka Notebook (1984). [Original problem](https://arxiv.org/pdf/1401.0300v51#page=37)
 
 [English paper (PDF)](paper/fomin-9-71.pdf) · [LaTeX source](paper/fomin-9-71.tex) · [中文完整证明](docs/proof.zh.md) · [中文首页](README.zh.md)
@@ -22,3 +24,5 @@ python3 tools/verify.py
 The verifier builds seven substantive modules and their umbrella import, inspects the definitions and axioms, runs a deliberately invalid proof, regenerates the standalone source in memory and compiles it independently. The final theorems are `Fomin971.answer` (vector spaces) and `Fomin971.answer_matrix` (matrices). Each uses only `propext`, `Classical.choice` and `Quot.sound`. [Final statements](proof/Fomin971/Final.lean) · [Single-file proof](standalone/Fomin9_71.lean) · [Build details](BUILD.md)
 
 Published by SRestia as an AI-assisted research working paper. Claude Fable 5.2 developed the construction, elementary proof and modular Lean formalization. Codex prepared the English paper and reproducibility package. [Provenance and review](verification/provenance.md) · [Prepublication literature check](verification/literature-check.md)
+
+The first public commit was rebuilt on native Windows and Linux/WSL in empty project build directories using the pinned dependency caches. The Linux checkout was fetched over HTTPS using Windows Git and then copied to an ext4 directory. Both platforms checked the two final statements, axioms, negative control and single-file proof. [Windows transcript](verification/public-clone-windows.txt) · [Linux transcript](verification/public-clone-linux.txt)

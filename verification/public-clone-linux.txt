@@ -1,0 +1,68 @@
+Independent HTTPS clone of https://github.com/SRestia/kourovka-9-71.git via Windows Git, copied to a fresh Linux ext4 directory. Reused pinned Linux dependency cache.
+Platform: Linux x86_64
+$ git rev-parse HEAD
+07bb029598453f4f947ee949e9edf1145a6ac93c
+$ lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ git -C .lake/packages/mathlib rev-parse HEAD
+0df444a360eaa60ab8c11dca51a86af692955474
+All listed checksums match.
+$ lake build
+✔ [8706/8714] Built Fomin971.Defs (30s)
+✔ [8707/8714] Built Fomin971.LocSolv (4.2s)
+✔ [8708/8714] Built Fomin971.Model (4.4s)
+✔ [8709/8714] Built Fomin971.Abstract (5.1s)
+✔ [8710/8714] Built Fomin971.Triangular (5.1s)
+✔ [8711/8714] Built Fomin971.Tower (5.4s)
+✔ [8712/8714] Built Fomin971.Final (4.6s)
+✔ [8713/8714] Built Fomin971 (3.5s)
+Build completed successfully (8714 jobs).
+$ lake env lean tools/Audit.lean
+'Fomin971.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.answer_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_twoTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_stabilizer_locallySolvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_no_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.G_no_rep_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+answer : ¬OriginalQuestion
+answer_matrix : ¬OriginalQuestionMatrix
+def Fomin971.OriginalQuestion.{u, v} : Prop :=
+∀ (X : Type) (Γ : Subgroup (Equiv.Perm X)),
+  Infinite ↥Γ →
+    IsTwoTransitive Γ →
+      (∀ (x : X), LocallySolvable ↥(MulAction.stabilizer (↥Γ) x)) →
+        ∃ F x V x_1 x_2,
+          ∃ (_ : FiniteDimensional F V),
+            ∃ ρ,
+              (Nontrivial V ∧ ∀ (W : Submodule F V), (∀ (g : ↥Γ), ∀ w ∈ W, (ρ g) w ∈ W) → W = ⊥ ∨ W = ⊤) ∧ ∃ g, ρ g ≠ 1
+def Fomin971.OriginalQuestionMatrix.{u} : Prop :=
+∀ (X : Type) (Γ : Subgroup (Equiv.Perm X)),
+  Infinite ↥Γ →
+    IsTwoTransitive Γ →
+      (∀ (x : X), LocallySolvable ↥(MulAction.stabilizer (↥Γ) x)) →
+        ∃ F x n ρ,
+          (0 < n ∧ ∀ (W : Submodule F (Fin n → F)), (∀ (g : ↥Γ), ∀ w ∈ W, (↑(ρ g)).mulVec w ∈ W) → W = ⊥ ∨ W = ⊤) ∧
+            ∃ g, ρ g ≠ 1
+def Fomin971.IsTwoTransitive.{u_1} : {X : Type u_1} → Subgroup (Equiv.Perm X) → Prop :=
+fun {X} Γ => ∀ (a b c d : X), a ≠ b → c ≠ d → ∃ g ∈ Γ, g a = c ∧ g b = d
+def Fomin971.LocallySolvable.{u_1} : (G : Type u_1) → [Group G] → Prop :=
+fun G [Group G] => ∀ (s : Finset G), Group.IsSolvable ↥(Subgroup.closure ↑s)
+def Fomin971.G : Subgroup (Equiv.Perm K) :=
+{ carrier := {π | ∃ h ∈ H, ∃ c, ∀ (x : K), π x = h x + c}, mul_mem' := @G._proof_1, one_mem' := G._proof_2,
+  inv_mem' := @G._proof_3 }
+@[reducible] def Fomin971.K : Type :=
+FractionRing (MvPolynomial ℚ ℚ)
+$ lake env lean tools/NegativeControl.lean
+tools/NegativeControl.lean:7:11: error: Type mismatch
+  Fomin971.G_twoTransitive
+has type
+  Fomin971.IsTwoTransitive Fomin971.G
+but is expected to have type
+  False
+$ python standalone/build.py --check
+Standalone proof matches the modular sources byte for byte.
+$ lake env lean -DwarningAsError=true standalone/Fomin9_71.lean
+'Fomin971.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fomin971.answer_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+All verification steps passed.
