@@ -1,4 +1,4 @@
-# Kourovka 9.71 · Fomin 的双传递群问题
+# Kourovka 9.71 · Fomin 的双传递群有限维表示问题：反例
 
 [预印本 DOI · 10.5281/zenodo.24836661](https://doi.org/10.5281/zenodo.24836661)
 

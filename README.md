@@ -1,10 +1,10 @@
-# A counterexample to Kourovka Notebook Problem 9.71
+# Kourovka 9.71 — a counterexample to Fomin’s problem on doubly transitive groups
 
 [Preprint DOI · 10.5281/zenodo.24836661](https://doi.org/10.5281/zenodo.24836661)
 
-**A. N. Fomin’s question has a negative answer.** We construct a countably infinite, doubly transitive permutation group with perfect, locally soluble point stabilizers. Every finite-dimensional representation of this group over every field is trivial. This rules out the nontrivial irreducible representation asked for in the ninth issue of the Kourovka Notebook (1984). [Original problem](https://arxiv.org/pdf/1401.0300v51#page=37)
+**Answer to Kourovka Notebook Problem 9.71 (A. N. Fomin): no.** We construct a countably infinite, 2-transitive permutation group with perfect, locally soluble point stabilizers. Every finite-dimensional representation of this group over every field is trivial. This rules out the nontrivial irreducible representation asked for in the ninth issue of the Kourovka Notebook (1984). [Original problem](https://arxiv.org/pdf/1401.0300v51#page=37)
 
-[English paper (PDF)](paper/fomin-9-71.pdf) · [LaTeX source](paper/fomin-9-71.tex) · [中文完整证明](docs/proof.zh.md) · [中文首页](README.zh.md)
+[English paper (PDF)](paper/fomin-9-71.pdf) · [Final Lean theorem](proof/Fomin971/Final.lean#L174) · [LaTeX source](paper/fomin-9-71.tex) · [中文完整证明](docs/proof.zh.md) · [中文首页](README.zh.md)
 
 ## The construction
 
